@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.quarkiverse</groupId>
+        <artifactId>quarkiverse-parent</artifactId>
+        <version>25</version>
+    </parent>
+
+    <groupId>io.quarkiverse.inference4j</groupId>
+    <artifactId>quarkus-inference4j-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Quarkus Inference4j - Parent</name>
+    <description>Run local ONNX ML models (NLP, audio, vision) in Quarkus via inference4j</description>
+    <url>https://github.com/inference4j/quarkus-inference4j</url>
+
+    <licenses>
+        <license>
+            <name>The Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <scm>
+        <url>https://github.com/inference4j/quarkus-inference4j</url>
+        <connection>scm:git:git://github.com/inference4j/quarkus-inference4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/inference4j/quarkus-inference4j.git</developerConnection>
+        <tag>HEAD</tag>
+    </scm>
+
+    <properties>
+        <quarkus.version>3.40.2.1</quarkus.version>
+        <inference4j.version>0.15.1-SNAPSHOT</inference4j.version>
+        <onnxruntime.version>1.32.0</onnxruntime.version>
+        <assertj.version>3.27.3</assertj.version>
+        <maven.compiler.release>17</maven.compiler.release>
+    </properties>
+
+    <modules>
+        <module>bom</module>
+        <module>runtime</module>
+        <module>deployment</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.quarkus</groupId>
+                <artifactId>quarkus-bom</artifactId>
+                <version>${quarkus.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.github.inference4j</groupId>
+                <artifactId>inference4j-core</artifactId>
+                <version>${inference4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.inference4j</groupId>
+                <artifactId>inference4j-runtime</artifactId>
+                <version>${inference4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.microsoft.onnxruntime</groupId>
+                <artifactId>onnxruntime</artifactId>
+                <version>${onnxruntime.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>${assertj.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-extension-maven-plugin</artifactId>
+                    <version>${quarkus.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
