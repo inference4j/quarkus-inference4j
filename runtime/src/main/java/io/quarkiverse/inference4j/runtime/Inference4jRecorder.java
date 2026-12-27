@@ -25,6 +25,8 @@ import io.github.inference4j.audio.SpeechSynthesizer;
 import io.github.inference4j.audio.VoiceActivityDetector;
 import io.github.inference4j.audio.Wav2Vec2Recognizer;
 import io.github.inference4j.dashboard.ModelCacheService;
+import io.github.inference4j.metrics.NoOpRouterMetrics;
+import io.github.inference4j.metrics.RouterMetrics;
 import io.github.inference4j.model.HuggingFaceModelSource;
 import io.github.inference4j.model.ModelCache;
 import io.github.inference4j.model.ModelSource;
@@ -99,6 +101,10 @@ public class Inference4jRecorder {
 
     public Function<SyntheticCreationalContext<ModelCacheService>, ModelCacheService> modelCacheServiceCreator() {
         return ctx -> new ModelCacheService(ctx.getInjectedReference(ModelCache.class));
+    }
+
+    public Function<SyntheticCreationalContext<RouterMetrics>, RouterMetrics> noOpRouterMetricsCreator() {
+        return ctx -> NoOpRouterMetrics.getInstance();
     }
 
     public Function<SyntheticCreationalContext<TextClassifier>, TextClassifier> textClassifierCreator() {

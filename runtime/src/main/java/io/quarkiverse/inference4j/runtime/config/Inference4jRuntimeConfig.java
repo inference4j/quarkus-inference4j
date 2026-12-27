@@ -16,6 +16,7 @@
 package io.quarkiverse.inference4j.runtime.config;
 
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
@@ -58,6 +59,16 @@ public interface Inference4jRuntimeConfig {
      * Audio task runtime configuration.
      */
     AudioRuntimeConfig audio();
+
+    /**
+     * SmallRye Health readiness check runtime configuration.
+     */
+    HealthRuntimeConfig health();
+
+    /**
+     * Standalone model cache dashboard runtime configuration.
+     */
+    DashboardRuntimeConfig dashboard();
 
     interface TaskModelConfig {
 
@@ -236,5 +247,24 @@ public interface Inference4jRuntimeConfig {
     enum TtsModel {
         KITTEN,
         KOKORO
+    }
+
+    interface HealthRuntimeConfig {
+
+        /**
+         * How long the local {@code ModelCache.list()} snapshot used by readiness checks is reused.
+         */
+        @WithDefault("10s")
+        Duration modelCacheTtl();
+    }
+
+    interface DashboardRuntimeConfig {
+
+        /**
+         * Keep the dashboard read-only when {@code true}; write endpoints answer {@code 403}. Set to
+         * {@code false} to allow updating, evicting, and pruning cached models.
+         */
+        @WithDefault("true")
+        boolean readOnly();
     }
 }

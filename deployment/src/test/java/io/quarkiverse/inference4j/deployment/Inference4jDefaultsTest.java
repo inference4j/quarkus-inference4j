@@ -15,6 +15,7 @@
  */
 package io.quarkiverse.inference4j.deployment;
 
+import static io.restassured.RestAssured.when;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import jakarta.inject.Inject;
@@ -75,5 +76,12 @@ class Inference4jDefaultsTest {
         assertThat(Arc.container().instance(VoiceActivityDetector.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(SpeechSynthesizer.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(Phonemizer.class).isAvailable()).isFalse();
+    }
+
+    @Test
+    void dashboardIsDisabledByDefault() {
+        when().get("/q/inference4j/")
+                .then()
+                .statusCode(404);
     }
 }

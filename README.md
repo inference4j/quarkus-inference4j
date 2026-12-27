@@ -52,6 +52,14 @@ quarkus.inference4j.audio.speech-recognizer.enabled=true
 quarkus.inference4j.audio.vad.enabled=true
 quarkus.inference4j.audio.speech-synthesizer.enabled=true
 quarkus.inference4j.audio.speech-synthesizer.model=kitten
+
+# Observability & Management UI (optional extensions: quarkus-smallrye-health, quarkus-micrometer, quarkus-vertx-http)
+quarkus.inference4j.health.enabled=true
+quarkus.inference4j.health.model-cache-ttl=10s
+quarkus.inference4j.metrics.enabled=true
+quarkus.inference4j.dashboard.enabled=false
+quarkus.inference4j.dashboard.path=inference4j
+quarkus.inference4j.dashboard.read-only=true
 ```
 
 ## Building

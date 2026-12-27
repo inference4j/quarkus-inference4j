@@ -49,6 +49,21 @@ public interface Inference4jBuildTimeConfig {
      */
     AudioBuildConfig audio();
 
+    /**
+     * SmallRye Health readiness check configuration.
+     */
+    HealthBuildConfig health();
+
+    /**
+     * Micrometer metrics configuration.
+     */
+    MetricsBuildConfig metrics();
+
+    /**
+     * Standalone model cache dashboard configuration.
+     */
+    DashboardBuildConfig dashboard();
+
     interface TaskToggle {
 
         /**
@@ -112,5 +127,39 @@ public interface Inference4jBuildTimeConfig {
          * Text-to-speech synthesis task ({@code SpeechSynthesizer} and shared {@code Phonemizer}).
          */
         TaskToggle speechSynthesizer();
+    }
+
+    interface HealthBuildConfig {
+
+        /**
+         * Register the {@code inference4j} SmallRye Health readiness check when SmallRye Health is present.
+         */
+        @WithDefault("true")
+        boolean enabled();
+    }
+
+    interface MetricsBuildConfig {
+
+        /**
+         * Register a Micrometer-backed {@code RouterMetrics} bean when Micrometer is present. When disabled
+         * (or when Micrometer is absent), a no-op {@code RouterMetrics} bean is registered instead.
+         */
+        @WithDefault("true")
+        boolean enabled();
+    }
+
+    interface DashboardBuildConfig {
+
+        /**
+         * Serve the standalone model cache dashboard and JSON API under {@code /q/<path>}.
+         */
+        @WithDefault("false")
+        boolean enabled();
+
+        /**
+         * Non-application endpoint sub-path for the dashboard (served at {@code /q/inference4j} by default).
+         */
+        @WithDefault("inference4j")
+        String path();
     }
 }
