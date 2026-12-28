@@ -1,0 +1,94 @@
+= Native Image
+include::./includes/attributes.adoc[]
+
+`quarkus-inference4j` supports GraalVM/Mandrel Native Image compilation with a tiered footprint model so text-only and audio services stay free of `java.desktop` / AWT dependencies.
+
+== Support Matrix
+
+[cols="1,1,2",options="header"]
+|===
+|Domain |Native support |Runtime requirements
+
+|NLP (`text-classifier`, `text-embedder`, `search-reranker`, `named-entity-recognizer`, `prompt-injection-detector`, `zero-shot-entity-recognizer`)
+|Out of the box
+|`quay.io/quarkus/ubi9-quarkus-micro-image:2.0` (no `quarkus-awt` required)
+
+|Audio (`speech-recognizer`, `vad`, `speech-synthesizer`, `audio-document-parser`)
+|Out of the box
+|`quay.io/quarkus/ubi9-quarkus-micro-image:2.0` (uses the pure-Java WAV PCM parser in `inference4j-core`)
+
+|Vision & OCR (`image-classifier`, `object-detector`, `pose-detector`, `text-detector`, `ocr-document-parser`)
+|Opt-in
+|Add `io.quarkus:quarkus-awt` plus `freetype`, `fontconfig`, `expat`, and `libstdc++` in the runtime image
+
+|GenAI (`quarkus-inference4j-genai`)
+|JVM-only in v1
+|Native builds fail fast when any `quarkus.inference4j.genai.*` task is enabled
+|===
+
+== What the Extension Registers Automatically
+
+When building a native executable, `Inference4jNativeProcessor` configures:
+
+* **Runtime initialization:** Defers `ai.onnxruntime` package initialization (which extracts and loads native libraries) and `io.github.inference4j.model.HuggingFaceModelSource` (which holds a lazy `HttpClient`) to runtime.
+* **JNI callback metadata:** Registers the ONNX Runtime {onnxruntime-version} JNI callback types, including `EpContextDataReadCallbackRegistration` and `EpContextDataWriteCallback`.
+* **SSL support:** Enables native SSL for Hugging Face HTTPS downloads.
+* **Label resources & dashboard assets:** Includes `imagenet-labels.txt` and `coco-labels.txt` when needed, plus dashboard static resources only when `quarkus.inference4j.dashboard.enabled=true` (the JSON API uses reflection-free Vert.x JSON).
+
+== Target-Platform Library Filtering
+
+ONNX Runtime jars bundle shared libraries for multiple OS/architecture pairs plus macOS `.dSYM` debug directories. To avoid bloating native binaries, the extension embeds only `ai/onnxruntime/native/<platform>/*` and excludes `**/*.dSYM/**`.
+
+The target platform is auto-detected from your native build settings (`linux-x64` or `linux-aarch64` for container builds, otherwise the host OS/architecture). Override it explicitly when cross-building:
+
+[source,properties]
+----
+quarkus.inference4j.native-image.platform=linux-aarch64
+----
+
+Supported values include `linux-x64`, `linux-aarch64`, `osx-aarch64`, and `win-x64`.
+
+== Read-Only or `noexec` `/tmp`
+
+At startup, ONNX Runtime extracts its shared libraries into `java.io.tmpdir` and loads them with `System.load()`. In hardened containers where `/tmp` is mounted `noexec` or read-only, point `quarkus.inference4j.native-library-path` to a writable, executable directory (mapped to `onnxruntime.native.path` before ONNX Runtime initializes):
+
+[source,properties]
+----
+quarkus.inference4j.native-library-path=/work/ort-native
+----
+
+== Vision and OCR Native Setup
+
+When any `quarkus.inference4j.vision.*` task or `quarkus.inference4j.langchain4j.ocr-document-parser` is enabled in a native build, the processor verifies that `io.quarkus:quarkus-awt` is present and fails fast otherwise.
+
+Add the dependency:
+
+[source,xml]
+----
+<dependency>
+    <groupId>io.quarkus</groupId>
+    <artifactId>quarkus-awt</artifactId>
+</dependency>
+----
+
+In your runtime container image (for example, `registry.access.redhat.com/ubi9/ubi-minimal:9.9`), install `freetype`, `fontconfig`, `expat`, and `libstdc++`, copy the Quarkus-generated `target/*.so` files into `/work/`, and pass `-Djava.library.path=/work`:
+
+[source,dockerfile]
+----
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9
+RUN microdnf install -y freetype fontconfig expat libstdc++ && microdnf clean all
+WORKDIR /work/
+COPY target/*.so /work/
+COPY target/*-runner /work/application
+EXPOSE 8080
+ENTRYPOINT ["./application", "-Djava.library.path=/work", "-Dquarkus.http.host=0.0.0.0"]
+----
+
+== Building with Mandrel in Docker
+
+Build and run both native integration test suites (`integration-tests/nlp-audio` and `integration-tests/vision-awt`) using the Mandrel builder container:
+
+[source,bash]
+----
+mvn verify -Dnative -Dquarkus.native.container-build=true -Dquarkus.container-image.build=true -Dno-format
+----

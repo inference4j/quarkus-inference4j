@@ -50,6 +50,7 @@
         <module>genai</module>
         <module>langchain4j</module>
         <module>integration-tests</module>
+        <module>docs</module>
     </modules>
 
     <dependencyManagement>
@@ -145,6 +146,11 @@
                 <plugin>
                     <groupId>io.quarkus</groupId>
                     <artifactId>quarkus-maven-plugin</artifactId>
+                    <version>${quarkus.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-config-doc-maven-plugin</artifactId>
                     <version>${quarkus.version}</version>
                 </plugin>
                 <plugin>

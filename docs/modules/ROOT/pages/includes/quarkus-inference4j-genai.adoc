@@ -1,0 +1,599 @@
+[.configuration-legend]
+icon:lock[title=Fixed at build time] Configuration property fixed at build time - All other configuration properties are overridable at runtime
+[.configuration-reference.searchable, cols="80,.^10,.^10"]
+|===
+
+h|[.header-title]##Configuration property##
+h|Type
+h|Default
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-enabled]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-enabled[`+++quarkus.inference4j.genai.text-generator.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-warmup]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-warmup[`+++quarkus.inference4j.genai.text-generator.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-enabled]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-enabled[`+++quarkus.inference4j.genai.vision-language.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-warmup]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-warmup[`+++quarkus.inference4j.genai.vision-language.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-enabled]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-enabled[`+++quarkus.inference4j.genai.whisper.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-warmup]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-warmup[`+++quarkus.inference4j.genai.whisper.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-model]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-model[`+++quarkus.inference4j.genai.text-generator.model+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.model+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Preset name (`phi-3-mini`, `phi-4-mini`, `deepseek-r1-1.5b`, `qwen3-0.6b`, `smollm3-3b`).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_MODEL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_MODEL+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++phi-3-mini+++`
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-max-length]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-max-length[`+++quarkus.inference4j.genai.text-generator.max-length+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.max-length+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Total token limit (prompt plus generated tokens).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_MAX_LENGTH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_MAX_LENGTH+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-max-new-tokens]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-max-new-tokens[`+++quarkus.inference4j.genai.text-generator.max-new-tokens+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.max-new-tokens+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum number of newly generated tokens per call.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_MAX_NEW_TOKENS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_MAX_NEW_TOKENS+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-temperature]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-temperature[`+++quarkus.inference4j.genai.text-generator.temperature+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.temperature+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Sampling temperature (`0` for greedy decoding).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_TEMPERATURE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_TEMPERATURE+++`
+endif::add-copy-button-to-env-var[]
+--
+|double
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-top-k]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-top-k[`+++quarkus.inference4j.genai.text-generator.top-k+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.top-k+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Top-k sampling limit.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_TOP_K+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_TOP_K+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-top-p]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-top-p[`+++quarkus.inference4j.genai.text-generator.top-p+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.top-p+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Nucleus (top-p) sampling threshold.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_TOP_P+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_TOP_P+++`
+endif::add-copy-button-to-env-var[]
+--
+|double
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-repetition-penalty]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-repetition-penalty[`+++quarkus.inference4j.genai.text-generator.repetition-penalty+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.repetition-penalty+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Penalty applied to repeated tokens.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_REPETITION_PENALTY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_REPETITION_PENALTY+++`
+endif::add-copy-button-to-env-var[]
+--
+|double
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-intra-op-threads]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-text-generator-intra-op-threads[`+++quarkus.inference4j.genai.text-generator.intra-op-threads+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.text-generator.intra-op-threads+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum intra-op threads per ONNX Runtime session.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_INTRA_OP_THREADS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_TEXT_GENERATOR_INTRA_OP_THREADS+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-model]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-model[`+++quarkus.inference4j.genai.vision-language.model+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.model+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Preset name (`phi-3.5-vision`, `qwen3-vl-2b`).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_MODEL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_MODEL+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++phi-3.5-vision+++`
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-max-length]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-max-length[`+++quarkus.inference4j.genai.vision-language.max-length+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.max-length+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Total token limit (image tokens, prompt, and generated tokens).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_MAX_LENGTH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_MAX_LENGTH+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-temperature]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-temperature[`+++quarkus.inference4j.genai.vision-language.temperature+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.temperature+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Sampling temperature (`0` for greedy decoding).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_TEMPERATURE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_TEMPERATURE+++`
+endif::add-copy-button-to-env-var[]
+--
+|double
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-top-k]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-top-k[`+++quarkus.inference4j.genai.vision-language.top-k+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.top-k+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Top-k sampling limit.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_TOP_K+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_TOP_K+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-top-p]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-top-p[`+++quarkus.inference4j.genai.vision-language.top-p+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.top-p+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Nucleus (top-p) sampling threshold.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_TOP_P+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_TOP_P+++`
+endif::add-copy-button-to-env-var[]
+--
+|double
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-intra-op-threads]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-vision-language-intra-op-threads[`+++quarkus.inference4j.genai.vision-language.intra-op-threads+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.vision-language.intra-op-threads+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum intra-op threads per ONNX Runtime session.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_INTRA_OP_THREADS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_VISION_LANGUAGE_INTRA_OP_THREADS+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-model-id]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-model-id[`+++quarkus.inference4j.genai.whisper.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID for the Whisper GenAI export.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++inference4j/whisper-small-genai+++`
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-language]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-language[`+++quarkus.inference4j.genai.whisper.language+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.language+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Source language code.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_LANGUAGE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_LANGUAGE+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++en+++`
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-task]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-task[`+++quarkus.inference4j.genai.whisper.task+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.task+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Task mode: `transcribe` or `translate`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TASK+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TASK+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++transcribe+++`
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-max-length]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-max-length[`+++quarkus.inference4j.genai.whisper.max-length+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.max-length+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Total token limit per Whisper pass.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_MAX_LENGTH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_MAX_LENGTH+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-temperature]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-temperature[`+++quarkus.inference4j.genai.whisper.temperature+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.temperature+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Sampling temperature (`0` for greedy decoding).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TEMPERATURE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TEMPERATURE+++`
+endif::add-copy-button-to-env-var[]
+--
+|double
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-top-k]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-top-k[`+++quarkus.inference4j.genai.whisper.top-k+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.top-k+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Top-k sampling limit.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TOP_K+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TOP_K+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-top-p]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-top-p[`+++quarkus.inference4j.genai.whisper.top-p+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.top-p+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Nucleus (top-p) sampling threshold.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TOP_P+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_TOP_P+++`
+endif::add-copy-button-to-env-var[]
+--
+|double
+|
+
+a| [[quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-intra-op-threads]] [.property-path]##link:#quarkus-inference4j-genai_quarkus-inference4j-genai-whisper-intra-op-threads[`+++quarkus.inference4j.genai.whisper.intra-op-threads+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.genai.whisper.intra-op-threads+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum intra-op threads per ONNX Runtime session.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_GENAI_WHISPER_INTRA_OP_THREADS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_GENAI_WHISPER_INTRA_OP_THREADS+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+|===
+
