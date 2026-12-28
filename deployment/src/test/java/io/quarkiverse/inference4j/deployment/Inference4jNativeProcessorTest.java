@@ -19,10 +19,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import io.quarkus.deployment.builditem.nativeimage.RuntimeInitializedClassBuildItem;
+import io.quarkus.deployment.builditem.nativeimage.RuntimeInitializedPackageBuildItem;
 import io.quarkus.runtime.configuration.ConfigurationException;
 
 class Inference4jNativeProcessorTest {
@@ -71,5 +75,28 @@ class Inference4jNativeProcessorTest {
                 .hasMessageContaining("quarkus-awt")
                 .hasMessageContaining("freetype")
                 .hasMessageContaining("libstdc++");
+    }
+
+    @Test
+    void defersOrtVisionAndHttpClientToRuntimeInitialization() {
+        List<String> packages = new ArrayList<>();
+        List<String> classes = new ArrayList<>();
+        new Inference4jNativeProcessor().runtimeInitialization(
+                (RuntimeInitializedPackageBuildItem item) -> packages.add(item.getPackageName()),
+                (RuntimeInitializedClassBuildItem item) -> classes.add(item.getClassName()));
+
+        assertThat(packages).containsExactlyInAnyOrder(
+                "ai.onnxruntime",
+                "io.github.inference4j.vision",
+                "io.github.inference4j.preprocessing.image");
+        assertThat(classes).containsExactly("io.github.inference4j.model.HuggingFaceModelSource");
+    }
+
+    @Test
+    void includesVisionLabelsWhenVisionEnabledOrAwtPresent() {
+        assertThat(Inference4jNativeProcessor.shouldIncludeVisionLabels(false, false)).isFalse();
+        assertThat(Inference4jNativeProcessor.shouldIncludeVisionLabels(true, false)).isTrue();
+        assertThat(Inference4jNativeProcessor.shouldIncludeVisionLabels(false, true)).isTrue();
+        assertThat(Inference4jNativeProcessor.shouldIncludeVisionLabels(true, true)).isTrue();
     }
 }

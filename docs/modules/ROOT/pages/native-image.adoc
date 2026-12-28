@@ -30,10 +30,10 @@ include::./includes/attributes.adoc[]
 
 When building a native executable, `Inference4jNativeProcessor` configures:
 
-* **Runtime initialization:** Defers `ai.onnxruntime` package initialization (which extracts and loads native libraries) and `io.github.inference4j.model.HuggingFaceModelSource` (which holds a lazy `HttpClient`) to runtime.
+* **Runtime initialization:** Defers `ai.onnxruntime` (which extracts and loads native libraries), `io.github.inference4j.vision` and `io.github.inference4j.preprocessing.image` (which hold static AWT fields), and `io.github.inference4j.model.HuggingFaceModelSource` (which holds a lazy `HttpClient`) to runtime.
 * **JNI callback metadata:** Registers the ONNX Runtime {onnxruntime-version} JNI callback types, including `EpContextDataReadCallbackRegistration` and `EpContextDataWriteCallback`.
 * **SSL support:** Enables native SSL for Hugging Face HTTPS downloads.
-* **Label resources & dashboard assets:** Includes `imagenet-labels.txt` and `coco-labels.txt` when needed, plus dashboard static resources only when `quarkus.inference4j.dashboard.enabled=true` (the JSON API uses reflection-free Vert.x JSON).
+* **Label resources & dashboard assets:** Includes `imagenet-labels.txt` and `coco-labels.txt` when any vision task is enabled or `io.quarkus:quarkus-awt` is present, plus dashboard static resources only when `quarkus.inference4j.dashboard.enabled=true` (the JSON API uses reflection-free Vert.x JSON).
 
 == Target-Platform Library Filtering
 

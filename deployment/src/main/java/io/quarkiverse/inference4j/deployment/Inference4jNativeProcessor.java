@@ -55,6 +55,10 @@ public class Inference4jNativeProcessor {
             BuildProducer<RuntimeInitializedClassBuildItem> classes) {
         // ai.onnxruntime.* static initializers call OnnxRuntime.init() and hold native C pointers.
         packages.produce(new RuntimeInitializedPackageBuildItem("ai.onnxruntime"));
+        // Vision and image-preprocessing packages hold static java.awt.Color and sun.awt.SunHints$Value fields
+        // (YoloV8Detector, Yolo26Detector, ImageAnnotator, Interpolation), which are runtime-init in Mandrel.
+        packages.produce(new RuntimeInitializedPackageBuildItem("io.github.inference4j.vision"));
+        packages.produce(new RuntimeInitializedPackageBuildItem("io.github.inference4j.preprocessing.image"));
         // Holds a lazy static singleton whose constructor creates java.net.http.HttpClient.
         classes.produce(new RuntimeInitializedClassBuildItem("io.github.inference4j.model.HuggingFaceModelSource"));
     }
@@ -99,7 +103,7 @@ public class Inference4jNativeProcessor {
                 "java.lang.String",
                 "[Ljava.lang.String;"));
 
-        if (visionEnabled) {
+        if (shouldIncludeVisionLabels(visionEnabled, hasAwt)) {
             resources.produce(new NativeImageResourceBuildItem("imagenet-labels.txt", "coco-labels.txt"));
         }
 
@@ -118,6 +122,10 @@ public class Inference4jNativeProcessor {
                     .includeGlob("io/github/inference4j/dashboard/static/**")
                     .build());
         }
+    }
+
+    static boolean shouldIncludeVisionLabels(boolean visionEnabled, boolean hasAwt) {
+        return visionEnabled || hasAwt;
     }
 
     static void validateVisionAwt(boolean nativeEnabled, boolean visionEnabled, boolean hasAwt) {
