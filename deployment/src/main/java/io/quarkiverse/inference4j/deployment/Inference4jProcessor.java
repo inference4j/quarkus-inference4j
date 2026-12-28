@@ -30,6 +30,7 @@ import io.github.inference4j.audio.SpeechRecognizer;
 import io.github.inference4j.audio.SpeechSynthesizer;
 import io.github.inference4j.audio.VoiceActivityDetector;
 import io.github.inference4j.dashboard.ModelCacheService;
+import io.github.inference4j.metrics.RouterMetrics;
 import io.github.inference4j.model.HuggingFaceModelSource;
 import io.github.inference4j.model.ModelCache;
 import io.github.inference4j.model.ModelSource;
@@ -48,11 +49,14 @@ import io.quarkiverse.inference4j.runtime.config.Inference4jBuildTimeConfig.Task
 import io.quarkus.arc.BeanDestroyer;
 import io.quarkus.arc.SyntheticCreationalContext;
 import io.quarkus.arc.deployment.SyntheticBeanBuildItem;
+import io.quarkus.deployment.Capabilities;
+import io.quarkus.deployment.Capability;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
 import io.quarkus.deployment.annotations.ExecutionTime;
 import io.quarkus.deployment.annotations.Record;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
+import io.quarkus.smallrye.health.deployment.spi.HealthBuildItem;
 
 /**
  * Build-time processor registering synthetic CDI beans for Inference4j model caching, NLP, and audio tasks.
@@ -69,6 +73,35 @@ public class Inference4jProcessor {
     @BuildStep
     FeatureBuildItem feature() {
         return new FeatureBuildItem(FEATURE);
+    }
+
+    @BuildStep
+    void registerHealthCheck(
+            Capabilities capabilities,
+            Inference4jBuildTimeConfig buildConfig,
+            BuildProducer<HealthBuildItem> health) {
+        if (capabilities.isPresent(Capability.SMALLRYE_HEALTH)) {
+            health.produce(new HealthBuildItem(
+                    "io.quarkiverse.inference4j.runtime.health.Inference4jReadinessCheck",
+                    buildConfig.health().enabled()));
+        }
+    }
+
+    @BuildStep
+    @Record(ExecutionTime.RUNTIME_INIT)
+    void registerNoOpMetrics(
+            Capabilities capabilities,
+            Inference4jBuildTimeConfig buildConfig,
+            Inference4jRecorder recorder,
+            BuildProducer<SyntheticBeanBuildItem> beans) {
+        if (!capabilities.isPresent(Capability.METRICS) || !buildConfig.metrics().enabled()) {
+            beans.produce(SyntheticBeanBuildItem.configure(RouterMetrics.class)
+                    .scope(Singleton.class)
+                    .defaultBean()
+                    .setRuntimeInit()
+                    .createWith(recorder.noOpRouterMetricsCreator())
+                    .done());
+        }
     }
 
     @BuildStep
@@ -99,6 +132,7 @@ public class Inference4jProcessor {
         beans.produce(SyntheticBeanBuildItem.configure(ModelCacheService.class)
                 .scope(Singleton.class)
                 .defaultBean()
+                .unremovable()
                 .setRuntimeInit()
                 .addInjectionPoint(MODEL_CACHE_TYPE)
                 .createWith(recorder.modelCacheServiceCreator())
@@ -179,6 +213,7 @@ public class Inference4jProcessor {
                     .types(SpeechSynthesizer.class, InferenceTask.class, AutoCloseable.class)
                     .scope(ApplicationScoped.class)
                     .defaultBean()
+                    .unremovable()
                     .setRuntimeInit()
                     .addInjectionPoint(MODEL_SOURCE_TYPE)
                     .addInjectionPoint(PHONEMIZER_TYPE)
@@ -205,6 +240,7 @@ public class Inference4jProcessor {
                 .types(types)
                 .scope(ApplicationScoped.class)
                 .defaultBean()
+                .unremovable()
                 .setRuntimeInit()
                 .addInjectionPoint(MODEL_SOURCE_TYPE)
                 .createWith(creator)
