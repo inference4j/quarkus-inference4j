@@ -1,6 +1,6 @@
 # Quarkus Inference4j
 
-Quarkus extension for [inference4j](https://github.com/inference4j/inference4j) — run local ONNX ML models (NLP and audio) directly inside Quarkus applications with lazy CDI beans, optional warmup, and clean shutdown.
+Quarkus extension for [inference4j](https://github.com/inference4j/inference4j) — run local ONNX ML models (NLP, audio, and vision) directly inside Quarkus applications with lazy CDI beans, optional warmup, clean shutdown, and GraalVM/Mandrel Native Image support.
 
 ## Coordinates
 
@@ -53,6 +53,14 @@ quarkus.inference4j.audio.vad.enabled=true
 quarkus.inference4j.audio.speech-synthesizer.enabled=true
 quarkus.inference4j.audio.speech-synthesizer.model=kitten
 
+# Vision (requires io.quarkus:quarkus-awt in native builds)
+quarkus.inference4j.vision.image-classifier.enabled=true
+quarkus.inference4j.vision.object-detector.enabled=true
+quarkus.inference4j.vision.object-detector.architecture=detr
+quarkus.inference4j.vision.pose-detector.enabled=true
+quarkus.inference4j.vision.pose-detector.confidence-threshold=0.5
+quarkus.inference4j.vision.text-detector.enabled=true
+
 # Observability & Management UI (optional extensions: quarkus-smallrye-health, quarkus-micrometer, quarkus-vertx-http)
 quarkus.inference4j.health.enabled=true
 quarkus.inference4j.health.model-cache-ttl=10s
@@ -60,6 +68,18 @@ quarkus.inference4j.metrics.enabled=true
 quarkus.inference4j.dashboard.enabled=false
 quarkus.inference4j.dashboard.path=inference4j
 quarkus.inference4j.dashboard.read-only=true
+```
+
+## GraalVM / Mandrel Native Image
+
+- **NLP & Audio** work out of the box on `quay.io/quarkus/ubi9-quarkus-micro-image:2.0` (no `java.desktop` or `quarkus-awt` required).
+- **Vision** requires `io.quarkus:quarkus-awt` (validated at build time for native builds) and container packages `freetype`, `fontconfig`, `expat`, and `libstdc++` (for example, on `registry.access.redhat.com/ubi9/ubi-minimal:9.9`). The runtime container must also copy Quarkus-generated `target/*.so` libraries into `/work/` and pass `-Djava.library.path=/work`.
+- **Native library filtering:** only the target platform's ONNX Runtime libraries (`ai/onnxruntime/native/<platform>/*`) are embedded, excluding macOS `.dSYM` bundles. Override auto-detection with `quarkus.inference4j.native-image.platform` (e.g., `linux-x64`, `linux-aarch64`, `osx-aarch64`, `win-x64`).
+- **Read-only / `noexec` `/tmp`:** set `quarkus.inference4j.native-library-path` to a writable executable directory (maps to `onnxruntime.native.path`).
+
+```bash
+# Container-based native build and integration tests using Mandrel in Docker:
+mvn verify -Dnative -Dquarkus.native.container-build=true -Dquarkus.container-image.build=true -Dno-format
 ```
 
 ## Building

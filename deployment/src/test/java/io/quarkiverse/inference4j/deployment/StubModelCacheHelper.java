@@ -198,6 +198,24 @@ final class StubModelCacheHelper {
         }
     }
 
+    static void seedDetectorStub(Path cacheDir, String modelId) {
+        try {
+            Path dir = prepareRepoDir(cacheDir, modelId);
+            copyStub("/detector-stub.onnx", dir.resolve("model.onnx"));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    static void seedPoseStub(Path cacheDir, String modelId) {
+        try {
+            Path dir = prepareRepoDir(cacheDir, modelId);
+            copyStub("/pose-stub.onnx", dir.resolve("model.onnx"));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
     private static Path prepareRepoDir(Path cacheDir, String modelId) throws IOException {
         deleteRecursively(cacheDir.resolve("hub/models--" + modelId.replace("/", "--")));
         deleteRecursively(cacheDir.resolve(modelId));
