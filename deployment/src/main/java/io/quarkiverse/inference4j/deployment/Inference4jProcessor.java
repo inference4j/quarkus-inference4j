@@ -16,6 +16,7 @@
 package io.quarkiverse.inference4j.deployment;
 
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Singleton;
@@ -41,11 +42,17 @@ import io.github.inference4j.nlp.TextClassifier;
 import io.github.inference4j.nlp.TextEmbedder;
 import io.github.inference4j.nlp.ZeroShotEntityRecognizer;
 import io.github.inference4j.phonemizer.Phonemizer;
+import io.github.inference4j.vision.ImageClassifier;
+import io.github.inference4j.vision.ObjectDetector;
+import io.github.inference4j.vision.PoseDetector;
+import io.github.inference4j.vision.TextDetector;
 import io.quarkiverse.inference4j.runtime.Inference4jRecorder;
 import io.quarkiverse.inference4j.runtime.config.Inference4jBuildTimeConfig;
 import io.quarkiverse.inference4j.runtime.config.Inference4jBuildTimeConfig.AudioBuildConfig;
 import io.quarkiverse.inference4j.runtime.config.Inference4jBuildTimeConfig.NlpBuildConfig;
 import io.quarkiverse.inference4j.runtime.config.Inference4jBuildTimeConfig.TaskToggle;
+import io.quarkiverse.inference4j.runtime.config.Inference4jBuildTimeConfig.VisionBuildConfig;
+import io.quarkiverse.inference4j.runtime.vision.Inference4jVisionRecorder;
 import io.quarkus.arc.BeanDestroyer;
 import io.quarkus.arc.SyntheticCreationalContext;
 import io.quarkus.arc.deployment.SyntheticBeanBuildItem;
@@ -59,7 +66,7 @@ import io.quarkus.deployment.builditem.FeatureBuildItem;
 import io.quarkus.smallrye.health.deployment.spi.HealthBuildItem;
 
 /**
- * Build-time processor registering synthetic CDI beans for Inference4j model caching, NLP, and audio tasks.
+ * Build-time processor registering synthetic CDI beans for Inference4j model caching, NLP, audio, and vision tasks.
  */
 public class Inference4jProcessor {
 
@@ -150,29 +157,29 @@ public class Inference4jProcessor {
         boolean globalWarmup = buildConfig.warmup();
 
         registerIfEnabled(beans, nlp.textClassifier(), globalWarmup,
-                TextClassifier.class, recorder.textClassifierCreator(),
+                TextClassifier.class, recorder::textClassifierCreator,
                 TextClassifier.class, Classifier.class, InferenceTask.class, AutoCloseable.class);
 
         registerIfEnabled(beans, nlp.textEmbedder(), globalWarmup,
-                TextEmbedder.class, recorder.textEmbedderCreator(),
+                TextEmbedder.class, recorder::textEmbedderCreator,
                 TextEmbedder.class, InferenceTask.class, AutoCloseable.class);
 
         registerIfEnabled(beans, nlp.searchReranker(), globalWarmup,
-                SearchReranker.class, recorder.searchRerankerCreator(),
+                SearchReranker.class, recorder::searchRerankerCreator,
                 SearchReranker.class, InferenceTask.class, AutoCloseable.class);
 
         registerIfEnabled(beans, nlp.namedEntityRecognizer(), globalWarmup,
-                NamedEntityRecognizer.class, recorder.namedEntityRecognizerCreator(),
+                NamedEntityRecognizer.class, recorder::namedEntityRecognizerCreator,
                 NamedEntityRecognizer.class, InferenceTask.class, AutoCloseable.class);
 
         // Do not expose TextClassifier here to avoid ambiguous injection when both beans are enabled.
         registerIfEnabled(beans, nlp.promptInjectionDetector(), globalWarmup,
-                PromptInjectionDetector.class, recorder.promptInjectionDetectorCreator(),
+                PromptInjectionDetector.class, recorder::promptInjectionDetectorCreator,
                 PromptInjectionDetector.class, AutoCloseable.class);
 
         // Do not expose NamedEntityRecognizer here to avoid ambiguous injection when both beans are enabled.
         registerIfEnabled(beans, nlp.zeroShotEntityRecognizer(), globalWarmup,
-                ZeroShotEntityRecognizer.class, recorder.zeroShotEntityRecognizerCreator(),
+                ZeroShotEntityRecognizer.class, recorder::zeroShotEntityRecognizerCreator,
                 ZeroShotEntityRecognizer.class, AutoCloseable.class);
     }
 
@@ -186,11 +193,11 @@ public class Inference4jProcessor {
         boolean globalWarmup = buildConfig.warmup();
 
         registerIfEnabled(beans, audio.speechRecognizer(), globalWarmup,
-                SpeechRecognizer.class, recorder.speechRecognizerCreator(),
+                SpeechRecognizer.class, recorder::speechRecognizerCreator,
                 SpeechRecognizer.class, InferenceTask.class, AutoCloseable.class);
 
         registerIfEnabled(beans, audio.vad(), globalWarmup,
-                VoiceActivityDetector.class, recorder.voiceActivityDetectorCreator(),
+                VoiceActivityDetector.class, recorder::voiceActivityDetectorCreator,
                 VoiceActivityDetector.class, Detector.class, InferenceTask.class, AutoCloseable.class);
 
         if (audio.speechSynthesizer().enabled()) {
@@ -226,12 +233,38 @@ public class Inference4jProcessor {
         }
     }
 
+    @BuildStep
+    @Record(ExecutionTime.RUNTIME_INIT)
+    void registerVisionBeans(
+            Inference4jBuildTimeConfig buildConfig,
+            Inference4jVisionRecorder visionRecorder,
+            BuildProducer<SyntheticBeanBuildItem> beans) {
+        VisionBuildConfig vision = buildConfig.vision();
+        boolean globalWarmup = buildConfig.warmup();
+
+        registerIfEnabled(beans, vision.imageClassifier(), globalWarmup,
+                ImageClassifier.class, visionRecorder::imageClassifierCreator,
+                ImageClassifier.class, Classifier.class, InferenceTask.class, AutoCloseable.class);
+
+        registerIfEnabled(beans, vision.objectDetector(), globalWarmup,
+                ObjectDetector.class, visionRecorder::objectDetectorCreator,
+                ObjectDetector.class, Detector.class, InferenceTask.class, AutoCloseable.class);
+
+        registerIfEnabled(beans, vision.poseDetector(), globalWarmup,
+                PoseDetector.class, visionRecorder::poseDetectorCreator,
+                PoseDetector.class, Detector.class, InferenceTask.class, AutoCloseable.class);
+
+        registerIfEnabled(beans, vision.textDetector(), globalWarmup,
+                TextDetector.class, visionRecorder::textDetectorCreator,
+                TextDetector.class, Detector.class, InferenceTask.class, AutoCloseable.class);
+    }
+
     private static <T> void registerIfEnabled(
             BuildProducer<SyntheticBeanBuildItem> beans,
             TaskToggle toggle,
             boolean globalWarmup,
             Class<T> beanClass,
-            Function<SyntheticCreationalContext<T>, T> creator,
+            Supplier<Function<SyntheticCreationalContext<T>, T>> creatorSupplier,
             Class<?>... types) {
         if (!toggle.enabled()) {
             return;
@@ -243,7 +276,7 @@ public class Inference4jProcessor {
                 .unremovable()
                 .setRuntimeInit()
                 .addInjectionPoint(MODEL_SOURCE_TYPE)
-                .createWith(creator)
+                .createWith(creatorSupplier.get())
                 .destroyer(BeanDestroyer.AutoCloseableDestroyer.class);
         if (shouldWarmup(toggle, globalWarmup)) {
             configurator.startup();

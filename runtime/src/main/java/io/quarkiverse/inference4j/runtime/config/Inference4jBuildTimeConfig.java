@@ -50,6 +50,16 @@ public interface Inference4jBuildTimeConfig {
     AudioBuildConfig audio();
 
     /**
+     * Vision task build-time configuration.
+     */
+    VisionBuildConfig vision();
+
+    /**
+     * GraalVM Native Image build-time configuration.
+     */
+    NativeImageBuildConfig nativeImage();
+
+    /**
      * SmallRye Health readiness check configuration.
      */
     HealthBuildConfig health();
@@ -127,6 +137,38 @@ public interface Inference4jBuildTimeConfig {
          * Text-to-speech synthesis task ({@code SpeechSynthesizer} and shared {@code Phonemizer}).
          */
         TaskToggle speechSynthesizer();
+    }
+
+    interface VisionBuildConfig {
+
+        /**
+         * Image classification task ({@code ImageClassifier}).
+         */
+        TaskToggle imageClassifier();
+
+        /**
+         * Object detection task ({@code ObjectDetector}).
+         */
+        TaskToggle objectDetector();
+
+        /**
+         * Human pose detection task ({@code PoseDetector}).
+         */
+        TaskToggle poseDetector();
+
+        /**
+         * Scene text detection task ({@code TextDetector}).
+         */
+        TaskToggle textDetector();
+    }
+
+    interface NativeImageBuildConfig {
+
+        /**
+         * Override the auto-detected ONNX Runtime native library platform directory (for example,
+         * {@code linux-x64}, {@code linux-aarch64}, {@code osx-aarch64}, or {@code win-x64}).
+         */
+        Optional<String> platform();
     }
 
     interface HealthBuildConfig {

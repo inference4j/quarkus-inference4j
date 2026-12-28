@@ -61,6 +61,11 @@ public interface Inference4jRuntimeConfig {
     AudioRuntimeConfig audio();
 
     /**
+     * Vision task runtime configuration.
+     */
+    VisionRuntimeConfig vision();
+
+    /**
      * SmallRye Health readiness check runtime configuration.
      */
     HealthRuntimeConfig health();
@@ -247,6 +252,62 @@ public interface Inference4jRuntimeConfig {
     enum TtsModel {
         KITTEN,
         KOKORO
+    }
+
+    interface VisionRuntimeConfig {
+
+        /**
+         * Image classifier configuration.
+         */
+        TaskModelConfig imageClassifier();
+
+        /**
+         * Object detector configuration.
+         */
+        ObjectDetectorConfig objectDetector();
+
+        /**
+         * Human pose detector configuration.
+         */
+        PoseDetectorConfig poseDetector();
+
+        /**
+         * Scene text detector configuration.
+         */
+        TaskModelConfig textDetector();
+    }
+
+    interface ObjectDetectorConfig {
+
+        /**
+         * Object detector architecture wrapper family to build.
+         */
+        @WithDefault("detr")
+        DetectorArchitecture architecture();
+
+        /**
+         * Optional override for the chosen architecture's default Hugging Face repository ID.
+         */
+        Optional<String> modelId();
+    }
+
+    enum DetectorArchitecture {
+        DETR,
+        YOLOV8,
+        YOLO26
+    }
+
+    interface PoseDetectorConfig {
+
+        /**
+         * Optional override for the default RTMO pose detector repository ID.
+         */
+        Optional<String> modelId();
+
+        /**
+         * Minimum person confidence score for returned poses.
+         */
+        Optional<Float> confidenceThreshold();
     }
 
     interface HealthRuntimeConfig {

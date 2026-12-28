@@ -37,6 +37,10 @@ import io.github.inference4j.nlp.TextClassifier;
 import io.github.inference4j.nlp.TextEmbedder;
 import io.github.inference4j.nlp.ZeroShotEntityRecognizer;
 import io.github.inference4j.phonemizer.Phonemizer;
+import io.github.inference4j.vision.ImageClassifier;
+import io.github.inference4j.vision.ObjectDetector;
+import io.github.inference4j.vision.PoseDetector;
+import io.github.inference4j.vision.TextDetector;
 import io.quarkus.arc.Arc;
 import io.quarkus.test.QuarkusUnitTest;
 
@@ -76,6 +80,10 @@ class Inference4jDefaultsTest {
         assertThat(Arc.container().instance(VoiceActivityDetector.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(SpeechSynthesizer.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(Phonemizer.class).isAvailable()).isFalse();
+        assertThat(Arc.container().instance(ImageClassifier.class).isAvailable()).isFalse();
+        assertThat(Arc.container().instance(ObjectDetector.class).isAvailable()).isFalse();
+        assertThat(Arc.container().instance(PoseDetector.class).isAvailable()).isFalse();
+        assertThat(Arc.container().instance(TextDetector.class).isAvailable()).isFalse();
     }
 
     @Test
