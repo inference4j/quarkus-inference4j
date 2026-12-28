@@ -1,0 +1,1416 @@
+[.configuration-legend]
+icon:lock[title=Fixed at build time] Configuration property fixed at build time - All other configuration properties are overridable at runtime
+[.configuration-reference.searchable, cols="80,.^10,.^10"]
+|===
+
+h|[.header-title]##Configuration property##
+h|Type
+h|Default
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-warmup[`+++quarkus.inference4j.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Eagerly initialize enabled task beans on application startup instead of waiting for first use.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-text-classifier-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-text-classifier-enabled[`+++quarkus.inference4j.nlp.text-classifier.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.text-classifier.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_TEXT_CLASSIFIER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_TEXT_CLASSIFIER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-text-classifier-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-text-classifier-warmup[`+++quarkus.inference4j.nlp.text-classifier.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.text-classifier.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_TEXT_CLASSIFIER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_TEXT_CLASSIFIER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-text-embedder-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-text-embedder-enabled[`+++quarkus.inference4j.nlp.text-embedder.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.text-embedder.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_TEXT_EMBEDDER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_TEXT_EMBEDDER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-text-embedder-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-text-embedder-warmup[`+++quarkus.inference4j.nlp.text-embedder.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.text-embedder.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_TEXT_EMBEDDER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_TEXT_EMBEDDER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-enabled[`+++quarkus.inference4j.nlp.search-reranker.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.search-reranker.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-warmup[`+++quarkus.inference4j.nlp.search-reranker.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.search-reranker.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-named-entity-recognizer-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-named-entity-recognizer-enabled[`+++quarkus.inference4j.nlp.named-entity-recognizer.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.named-entity-recognizer.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_NAMED_ENTITY_RECOGNIZER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_NAMED_ENTITY_RECOGNIZER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-named-entity-recognizer-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-named-entity-recognizer-warmup[`+++quarkus.inference4j.nlp.named-entity-recognizer.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.named-entity-recognizer.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_NAMED_ENTITY_RECOGNIZER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_NAMED_ENTITY_RECOGNIZER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-enabled[`+++quarkus.inference4j.nlp.prompt-injection-detector.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.prompt-injection-detector.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-warmup[`+++quarkus.inference4j.nlp.prompt-injection-detector.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.prompt-injection-detector.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-enabled[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-warmup[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-enabled[`+++quarkus.inference4j.audio.speech-recognizer.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-recognizer.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_RECOGNIZER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_RECOGNIZER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-warmup[`+++quarkus.inference4j.audio.speech-recognizer.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-recognizer.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_RECOGNIZER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_RECOGNIZER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-audio-vad-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-vad-enabled[`+++quarkus.inference4j.audio.vad.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.vad.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_VAD_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_VAD_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-audio-vad-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-vad-warmup[`+++quarkus.inference4j.audio.vad.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.vad.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_VAD_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_VAD_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-enabled[`+++quarkus.inference4j.audio.speech-synthesizer.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-synthesizer.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-warmup[`+++quarkus.inference4j.audio.speech-synthesizer.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-synthesizer.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-image-classifier-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-image-classifier-enabled[`+++quarkus.inference4j.vision.image-classifier.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.image-classifier.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_IMAGE_CLASSIFIER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_IMAGE_CLASSIFIER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-image-classifier-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-image-classifier-warmup[`+++quarkus.inference4j.vision.image-classifier.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.image-classifier.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_IMAGE_CLASSIFIER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_IMAGE_CLASSIFIER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-object-detector-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-object-detector-enabled[`+++quarkus.inference4j.vision.object-detector.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.object-detector.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-object-detector-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-object-detector-warmup[`+++quarkus.inference4j.vision.object-detector.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.object-detector.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-pose-detector-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-pose-detector-enabled[`+++quarkus.inference4j.vision.pose-detector.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.pose-detector.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-pose-detector-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-pose-detector-warmup[`+++quarkus.inference4j.vision.pose-detector.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.pose-detector.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-text-detector-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-text-detector-enabled[`+++quarkus.inference4j.vision.text-detector.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.text-detector.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_TEXT_DETECTOR_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_TEXT_DETECTOR_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-vision-text-detector-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-text-detector-warmup[`+++quarkus.inference4j.vision.text-detector.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.text-detector.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_TEXT_DETECTOR_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_TEXT_DETECTOR_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-native-image-platform]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-native-image-platform[`+++quarkus.inference4j.native-image.platform+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.native-image.platform+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override the auto-detected ONNX Runtime native library platform directory (for example, `linux-x64`, `linux-aarch64`, `osx-aarch64`, or `win-x64`).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NATIVE_IMAGE_PLATFORM+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NATIVE_IMAGE_PLATFORM+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-health-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-health-enabled[`+++quarkus.inference4j.health.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.health.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register the `inference4j` SmallRye Health readiness check when SmallRye Health is present.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_HEALTH_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_HEALTH_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-metrics-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-metrics-enabled[`+++quarkus.inference4j.metrics.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.metrics.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a Micrometer-backed `RouterMetrics` bean when Micrometer is present. When disabled (or when Micrometer is absent), a no-op `RouterMetrics` bean is registered instead.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_METRICS_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_METRICS_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-dashboard-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-dashboard-enabled[`+++quarkus.inference4j.dashboard.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.dashboard.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Serve the standalone model cache dashboard and JSON API under `/q/<path>`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_DASHBOARD_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_DASHBOARD_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-dashboard-path]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-dashboard-path[`+++quarkus.inference4j.dashboard.path+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.dashboard.path+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Non-application endpoint sub-path for the dashboard (served at `/q/inference4j` by default).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_DASHBOARD_PATH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_DASHBOARD_PATH+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++inference4j+++`
+
+a| [[quarkus-inference4j_quarkus-inference4j-cache-dir]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-cache-dir[`+++quarkus.inference4j.cache-dir+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.cache-dir+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Local model cache directory. When unset, falls back to `inference4j.cache.dir` / `INFERENCE4J_CACHE_DIR` (`~/.cache/inference4j` by default).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_CACHE_DIR+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_CACHE_DIR+++`
+endif::add-copy-button-to-env-var[]
+--
+|path
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-offline]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-offline[`+++quarkus.inference4j.offline+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.offline+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Disable remote Hugging Face Hub access when `true`. When unset, falls back to `inference4j.offline` / `INFERENCE4J_OFFLINE`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_OFFLINE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_OFFLINE+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-native-library-path]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-native-library-path[`+++quarkus.inference4j.native-library-path+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.native-library-path+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Directory for pre-extracted ONNX Runtime native libraries (sets `onnxruntime.native.path` if not already set). Useful in containers where `/tmp` is mounted `noexec`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NATIVE_LIBRARY_PATH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NATIVE_LIBRARY_PATH+++`
+endif::add-copy-button-to-env-var[]
+--
+|path
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-text-classifier-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-text-classifier-model-id[`+++quarkus.inference4j.nlp.text-classifier.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.text-classifier.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID or local model identifier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_TEXT_CLASSIFIER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_TEXT_CLASSIFIER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-text-embedder-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-text-embedder-model-id[`+++quarkus.inference4j.nlp.text-embedder.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.text-embedder.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID or local model identifier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_TEXT_EMBEDDER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_TEXT_EMBEDDER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-model]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-model[`+++quarkus.inference4j.nlp.search-reranker.model+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.search-reranker.model+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Cross-encoder wrapper family to build.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_MODEL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_MODEL+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`minilm`, `bge`
+|`+++minilm+++`
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-search-reranker-model-id[`+++quarkus.inference4j.nlp.search-reranker.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.search-reranker.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the chosen model's default Hugging Face repository ID.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_SEARCH_RERANKER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-named-entity-recognizer-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-named-entity-recognizer-model-id[`+++quarkus.inference4j.nlp.named-entity-recognizer.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.named-entity-recognizer.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID or local model identifier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_NAMED_ENTITY_RECOGNIZER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_NAMED_ENTITY_RECOGNIZER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-model-id[`+++quarkus.inference4j.nlp.prompt-injection-detector.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.prompt-injection-detector.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the default prompt-injection model repository ID.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-injection-label]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-injection-label[`+++quarkus.inference4j.nlp.prompt-injection-detector.injection-label+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.prompt-injection-detector.injection-label+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Label name in `config.json` `id2label` representing malicious input.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_INJECTION_LABEL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_INJECTION_LABEL+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-threshold]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-threshold[`+++quarkus.inference4j.nlp.prompt-injection-detector.threshold+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.prompt-injection-detector.threshold+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Score threshold in `++[++0, 1++]++` above which input is flagged as an injection.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_THRESHOLD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_THRESHOLD+++`
+endif::add-copy-button-to-env-var[]
+--
+|float
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-max-length]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-max-length[`+++quarkus.inference4j.nlp.prompt-injection-detector.max-length+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.prompt-injection-detector.max-length+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum token window length.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_MAX_LENGTH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_MAX_LENGTH+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-stride]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-prompt-injection-detector-stride[`+++quarkus.inference4j.nlp.prompt-injection-detector.stride+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.prompt-injection-detector.stride+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Token overlap between consecutive windows for long inputs.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_STRIDE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_PROMPT_INJECTION_DETECTOR_STRIDE+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-preset]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-preset[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.preset+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.preset+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+GLiNER preset to build.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_PRESET+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_PRESET+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`pii`, `small`
+|`+++pii+++`
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-model-id[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the preset's default Hugging Face repository ID.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-labels]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-labels[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.labels+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.labels+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the preset's default entity labels.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_LABELS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_LABELS+++`
+endif::add-copy-button-to-env-var[]
+--
+|list of string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-threshold]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-threshold[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.threshold+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.threshold+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Score threshold in `++[++0, 1)`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_THRESHOLD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_THRESHOLD+++`
+endif::add-copy-button-to-env-var[]
+--
+|float
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-multi-label]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-multi-label[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.multi-label+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.multi-label+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Allow a single span to carry multiple labels when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_MULTI_LABEL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_MULTI_LABEL+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-stride]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-zero-shot-entity-recognizer-stride[`+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.stride+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.zero-shot-entity-recognizer.stride+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Word overlap between consecutive windows for long inputs.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_STRIDE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_STRIDE+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-model-id[`+++quarkus.inference4j.audio.speech-recognizer.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-recognizer.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID or local model identifier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_RECOGNIZER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_RECOGNIZER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-audio-vad-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-vad-model-id[`+++quarkus.inference4j.audio.vad.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.vad.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID or local model identifier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_VAD_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_VAD_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-model]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-model[`+++quarkus.inference4j.audio.speech-synthesizer.model+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-synthesizer.model+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Text-to-speech synthesizer family to build.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_MODEL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_MODEL+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`kitten`, `kokoro`
+|`+++kitten+++`
+
+a| [[quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-model-id[`+++quarkus.inference4j.audio.speech-synthesizer.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-synthesizer.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the chosen model's default Hugging Face repository ID.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-voice]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-voice[`+++quarkus.inference4j.audio.speech-synthesizer.voice+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-synthesizer.voice+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional default voice ID or name.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_VOICE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_VOICE+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-speed]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-speed[`+++quarkus.inference4j.audio.speech-synthesizer.speed+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-synthesizer.speed+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional default speaking speed multiplier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_SPEED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_SPEED+++`
+endif::add-copy-button-to-env-var[]
+--
+|float
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-max-chunk-phonemes]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-synthesizer-max-chunk-phonemes[`+++quarkus.inference4j.audio.speech-synthesizer.max-chunk-phonemes+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.audio.speech-synthesizer.max-chunk-phonemes+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional maximum phonemes per synthesis chunk.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_MAX_CHUNK_PHONEMES+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_AUDIO_SPEECH_SYNTHESIZER_MAX_CHUNK_PHONEMES+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-vision-image-classifier-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-image-classifier-model-id[`+++quarkus.inference4j.vision.image-classifier.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.image-classifier.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID or local model identifier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_IMAGE_CLASSIFIER_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_IMAGE_CLASSIFIER_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-vision-object-detector-architecture]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-object-detector-architecture[`+++quarkus.inference4j.vision.object-detector.architecture+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.object-detector.architecture+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Object detector architecture wrapper family to build.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_ARCHITECTURE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_ARCHITECTURE+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`detr`, `yolov8`, `yolo26`
+|`+++detr+++`
+
+a| [[quarkus-inference4j_quarkus-inference4j-vision-object-detector-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-object-detector-model-id[`+++quarkus.inference4j.vision.object-detector.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.object-detector.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the chosen architecture's default Hugging Face repository ID.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_OBJECT_DETECTOR_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-vision-pose-detector-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-pose-detector-model-id[`+++quarkus.inference4j.vision.pose-detector.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.pose-detector.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the default RTMO pose detector repository ID.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-vision-pose-detector-confidence-threshold]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-pose-detector-confidence-threshold[`+++quarkus.inference4j.vision.pose-detector.confidence-threshold+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.pose-detector.confidence-threshold+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Minimum person confidence score for returned poses.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_CONFIDENCE_THRESHOLD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_POSE_DETECTOR_CONFIDENCE_THRESHOLD+++`
+endif::add-copy-button-to-env-var[]
+--
+|float
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-vision-text-detector-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-vision-text-detector-model-id[`+++quarkus.inference4j.vision.text-detector.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.vision.text-detector.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID or local model identifier.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_VISION_TEXT_DETECTOR_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_VISION_TEXT_DETECTOR_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-health-model-cache-ttl]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-health-model-cache-ttl[`+++quarkus.inference4j.health.model-cache-ttl+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.health.model-cache-ttl+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+How long the local `ModelCache.list()` snapshot used by readiness checks is reused.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_HEALTH_MODEL_CACHE_TTL+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_HEALTH_MODEL_CACHE_TTL+++`
+endif::add-copy-button-to-env-var[]
+--
+|link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html[Duration] link:#duration-note-anchor-quarkus-inference4j_quarkus-inference4j[icon:question-circle[title=More information about the Duration format]]
+|`+++10S+++`
+
+a| [[quarkus-inference4j_quarkus-inference4j-dashboard-read-only]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-dashboard-read-only[`+++quarkus.inference4j.dashboard.read-only+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.dashboard.read-only+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Keep the dashboard read-only when `true`; write endpoints answer `403`. Set to `false` to allow updating, evicting, and pruning cached models.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_DASHBOARD_READ_ONLY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_DASHBOARD_READ_ONLY+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+|===
+
+ifndef::no-duration-note[]
+[NOTE]
+[id=duration-note-anchor-quarkus-inference4j_quarkus-inference4j]
+.About the Duration format
+====
+To write duration values, use the standard `java.time.Duration` format.
+See the link:https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html#parse(java.lang.CharSequence)[Duration#parse() Java API documentation] for more information.
+
+You can also use a simplified format, starting with a number:
+
+* If the value is only a number, it represents time in seconds.
+* If the value is a number followed by `ms`, it represents time in milliseconds.
+
+In other cases, the simplified format is translated to the `java.time.Duration` format for parsing:
+
+* If the value is a number followed by `h`, `m`, or `s`, it is prefixed with `PT`.
+* If the value is a number followed by `d`, it is prefixed with `P`.
+====
+endif::no-duration-note[]

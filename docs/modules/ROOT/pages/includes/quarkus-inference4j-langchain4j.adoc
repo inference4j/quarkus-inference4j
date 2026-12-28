@@ -1,0 +1,704 @@
+[.configuration-legend]
+icon:lock[title=Fixed at build time] Configuration property fixed at build time - All other configuration properties are overridable at runtime
+[.configuration-reference.searchable, cols="80,.^10,.^10"]
+|===
+
+h|[.header-title]##Configuration property##
+h|Type
+h|Default
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-prompt-injection-guardrail-enabled]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-prompt-injection-guardrail-enabled[`+++quarkus.inference4j.langchain4j.prompt-injection-guardrail.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.prompt-injection-guardrail.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this adapter when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PROMPT_INJECTION_GUARDRAIL_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PROMPT_INJECTION_GUARDRAIL_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-prompt-injection-guardrail-warmup]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-prompt-injection-guardrail-warmup[`+++quarkus.inference4j.langchain4j.prompt-injection-guardrail.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.prompt-injection-guardrail.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this adapter.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PROMPT_INJECTION_GUARDRAIL_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PROMPT_INJECTION_GUARDRAIL_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-enabled]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-enabled[`+++quarkus.inference4j.langchain4j.embedding-model.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this adapter when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-warmup]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-warmup[`+++quarkus.inference4j.langchain4j.embedding-model.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this adapter.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-model-name]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-model-name[`+++quarkus.inference4j.langchain4j.embedding-model.model-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.model-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional `@io.quarkiverse.langchain4j.ModelName` CDI qualifier value.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_MODEL_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_MODEL_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-scoring-model-enabled]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-scoring-model-enabled[`+++quarkus.inference4j.langchain4j.scoring-model.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.scoring-model.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this adapter when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_SCORING_MODEL_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_SCORING_MODEL_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-scoring-model-warmup]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-scoring-model-warmup[`+++quarkus.inference4j.langchain4j.scoring-model.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.scoring-model.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this adapter.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_SCORING_MODEL_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_SCORING_MODEL_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-enabled]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-enabled[`+++quarkus.inference4j.langchain4j.pii-redactor.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.pii-redactor.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this adapter when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-warmup]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-warmup[`+++quarkus.inference4j.langchain4j.pii-redactor.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.pii-redactor.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this adapter.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-source]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-source[`+++quarkus.inference4j.langchain4j.pii-redactor.source+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.pii-redactor.source+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Which recognizer bean backs `Inference4jPiiRedactor`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_SOURCE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_SOURCE+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`zero-shot`, `named-entity-recognizer`
+|`+++zero-shot+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-audio-document-parser-enabled]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-audio-document-parser-enabled[`+++quarkus.inference4j.langchain4j.audio-document-parser.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.audio-document-parser.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this adapter when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_AUDIO_DOCUMENT_PARSER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_AUDIO_DOCUMENT_PARSER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-audio-document-parser-warmup]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-audio-document-parser-warmup[`+++quarkus.inference4j.langchain4j.audio-document-parser.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.audio-document-parser.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this adapter.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_AUDIO_DOCUMENT_PARSER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_AUDIO_DOCUMENT_PARSER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-ocr-document-parser-enabled]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-ocr-document-parser-enabled[`+++quarkus.inference4j.langchain4j.ocr-document-parser.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.ocr-document-parser.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this adapter when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_OCR_DOCUMENT_PARSER_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_OCR_DOCUMENT_PARSER_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-ocr-document-parser-warmup]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-ocr-document-parser-warmup[`+++quarkus.inference4j.langchain4j.ocr-document-parser.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.ocr-document-parser.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this adapter.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_OCR_DOCUMENT_PARSER_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_OCR_DOCUMENT_PARSER_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-chat-model-enabled]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-chat-model-enabled[`+++quarkus.inference4j.langchain4j.chat-model.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.chat-model.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this adapter when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_CHAT_MODEL_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_CHAT_MODEL_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-chat-model-warmup]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-chat-model-warmup[`+++quarkus.inference4j.langchain4j.chat-model.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.chat-model.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this adapter.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_CHAT_MODEL_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_CHAT_MODEL_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-chat-model-model-name]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-chat-model-model-name[`+++quarkus.inference4j.langchain4j.chat-model.model-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.chat-model.model-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional `@io.quarkiverse.langchain4j.ModelName` CDI qualifier value.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_CHAT_MODEL_MODEL_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_CHAT_MODEL_MODEL_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-model-id]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-model-id[`+++quarkus.inference4j.langchain4j.embedding-model.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Hugging Face repository ID. Falls back to `quarkus.inference4j.nlp.text-embedder.model-id` when unset.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-normalize]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-normalize[`+++quarkus.inference4j.langchain4j.embedding-model.normalize+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.normalize+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+L2-normalize output embedding vectors when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_NORMALIZE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_NORMALIZE+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-dimensions]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-dimensions[`+++quarkus.inference4j.langchain4j.embedding-model.dimensions+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.dimensions+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional Matryoshka truncation dimension on the underlying embedder.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DIMENSIONS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DIMENSIONS+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-max-length]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-max-length[`+++quarkus.inference4j.langchain4j.embedding-model.max-length+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.max-length+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional maximum token window length.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_MAX_LENGTH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_MAX_LENGTH+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-stride]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-stride[`+++quarkus.inference4j.langchain4j.embedding-model.stride+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.stride+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional token overlap stride for long inputs.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_STRIDE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_STRIDE+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-query-prefix]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-query-prefix[`+++quarkus.inference4j.langchain4j.embedding-model.query-prefix+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.query-prefix+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional prefix prepended to `QUERY` inputs.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_QUERY_PREFIX+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_QUERY_PREFIX+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-document-prefix]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-document-prefix[`+++quarkus.inference4j.langchain4j.embedding-model.document-prefix+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.document-prefix+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional prefix prepended to `DOCUMENT` inputs.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DOCUMENT_PREFIX+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DOCUMENT_PREFIX+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-default-input-type]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-default-input-type[`+++quarkus.inference4j.langchain4j.embedding-model.default-input-type+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.default-input-type+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Input type applied when a request omits one (`query` or `document`).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DEFAULT_INPUT_TYPE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DEFAULT_INPUT_TYPE+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++document+++`
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-dimension]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-dimension[`+++quarkus.inference4j.langchain4j.embedding-model.dimension+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.dimension+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional known embedding vector size reported by `dimension()`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DIMENSION+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_DIMENSION+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-response-model-name]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-embedding-model-response-model-name[`+++quarkus.inference4j.langchain4j.embedding-model.response-model-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.embedding-model.response-model-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional model name reported in response metadata. Defaults to the resolved `model-id`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_RESPONSE_MODEL_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_EMBEDDING_MODEL_RESPONSE_MODEL_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-labels]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-labels[`+++quarkus.inference4j.langchain4j.pii-redactor.labels+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.pii-redactor.labels+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Labels to redact (case-insensitive) and default label list when adapting a `ZeroShotEntityRecognizer`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_LABELS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_LABELS+++`
+endif::add-copy-button-to-env-var[]
+--
+|list of string
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-min-score]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-min-score[`+++quarkus.inference4j.langchain4j.pii-redactor.min-score+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.pii-redactor.min-score+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Minimum entity score required for redaction.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_MIN_SCORE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_MIN_SCORE+++`
+endif::add-copy-button-to-env-var[]
+--
+|float
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-label-min-scores-label-min-scores]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-label-min-scores-label-min-scores[`+++quarkus.inference4j.langchain4j.pii-redactor.label-min-scores."label-min-scores"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.pii-redactor.label-min-scores."label-min-scores"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Per-label minimum entity scores overriding `min-score`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_LABEL_MIN_SCORES__LABEL_MIN_SCORES_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_LABEL_MIN_SCORES__LABEL_MIN_SCORES_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,Float>
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-keep-patterns]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-pii-redactor-keep-patterns[`+++quarkus.inference4j.langchain4j.pii-redactor.keep-patterns+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.pii-redactor.keep-patterns+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Regex patterns matching full entity text that should remain unredacted and uncounted.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_KEEP_PATTERNS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_PII_REDACTOR_KEEP_PATTERNS+++`
+endif::add-copy-button-to-env-var[]
+--
+|list of string
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-audio-document-parser-merge-segments]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-audio-document-parser-merge-segments[`+++quarkus.inference4j.langchain4j.audio-document-parser.merge-segments+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.audio-document-parser.merge-segments+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional maximum character length when merging consecutive transcribed segments.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_AUDIO_DOCUMENT_PARSER_MERGE_SEGMENTS+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_AUDIO_DOCUMENT_PARSER_MERGE_SEGMENTS+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-ocr-document-parser-min-confidence]] [.property-path]##link:#quarkus-inference4j-langchain4j_quarkus-inference4j-langchain4j-ocr-document-parser-min-confidence[`+++quarkus.inference4j.langchain4j.ocr-document-parser.min-confidence+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.langchain4j.ocr-document-parser.min-confidence+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional minimum line recognition confidence kept by the OCR pipeline.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_LANGCHAIN4J_OCR_DOCUMENT_PARSER_MIN_CONFIDENCE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_LANGCHAIN4J_OCR_DOCUMENT_PARSER_MIN_CONFIDENCE+++`
+endif::add-copy-button-to-env-var[]
+--
+|float
+|
+
+|===
+

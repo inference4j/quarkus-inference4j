@@ -1,0 +1,57 @@
+= Generative AI
+include::./includes/attributes.adoc[]
+
+`quarkus-inference4j-genai` integrates `inference4j-genai` (backed by `onnxruntime-genai`) to run local generative models in Quarkus: `TextGenerator`, `VisionLanguageModel`, and `WhisperSpeechModel`.
+
+[WARNING]
+.JVM-only in v1
+====
+`quarkus-inference4j-genai` supports **JVM mode only** in v1. Native builds fail fast when any `quarkus.inference4j.genai.*` task is enabled.
+====
+
+== Installation
+
+[source,xml]
+----
+<dependency>
+    <groupId>io.quarkiverse.inference4j</groupId>
+    <artifactId>quarkus-inference4j-genai</artifactId>
+</dependency>
+----
+
+== Configuration and Presets
+
+[source,properties]
+----
+# Text generation
+quarkus.inference4j.genai.text-generator.enabled=true
+quarkus.inference4j.genai.text-generator.model=phi-3-mini
+
+# Vision-language generation
+quarkus.inference4j.genai.vision-language.enabled=true
+quarkus.inference4j.genai.vision-language.model=phi-3.5-vision
+
+# Whisper speech recognition
+quarkus.inference4j.genai.whisper.enabled=true
+quarkus.inference4j.genai.whisper.model-id=inference4j/whisper-small-genai
+quarkus.inference4j.genai.whisper.language=en
+quarkus.inference4j.genai.whisper.task=transcribe
+----
+
+Supported presets:
+
+* **`text-generator.model`:** `phi-3-mini` (default), `phi-4-mini`, `deepseek-r1-1.5b`, `qwen3-0.6b`, `smollm3-3b`
+* **`vision-language.model`:** `phi-3.5-vision` (default), `qwen3-vl-2b`
+* **`whisper.task`:** `transcribe` (default), `translate`
+
+All beans are registered as `@Singleton` with `AutoCloseableDestroyer` so native generative sessions are closed cleanly on shutdown.
+
+== Important Caveats
+
+* **`SpeechRecognizer` bean conflict:** Enabling `quarkus.inference4j.genai.whisper` alongside `quarkus.inference4j.audio.speech-recognizer` fails fast at build time to prevent an ambiguous `SpeechRecognizer` injection.
+* **`ModelSource` behavior:** `whisper` injects the CDI `ModelSource` bean (so it honors `quarkus.inference4j.cache-dir` and `quarkus.inference4j.offline`). By contrast, `text-generator` and `vision-language` presets currently use `HuggingFaceModelSource.defaultInstance()`, which reads `inference4j.cache.dir` / `INFERENCE4J_CACHE_DIR` and `inference4j.offline` / `INFERENCE4J_OFFLINE`.
+* **LangChain4j chat model:** Enabling `quarkus.inference4j.langchain4j.chat-model` requires `quarkus.inference4j.genai.text-generator.enabled=true` (or a custom `TextGenerator` bean). See xref:langchain4j.adoc[LangChain4j Integration].
+
+== Configuration Reference
+
+include::./includes/quarkus-inference4j-genai.adoc[]

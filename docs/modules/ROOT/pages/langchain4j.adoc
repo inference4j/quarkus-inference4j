@@ -1,0 +1,162 @@
+= LangChain4j Integration
+include::./includes/attributes.adoc[]
+
+`quarkus-inference4j-langchain4j` exposes inference4j models as CDI beans implementing `quarkus-langchain4j` interfaces — including guardrails, PII redaction, embeddings, reranking, document parsers, and optional chat models backed by `quarkus-inference4j-genai`.
+
+== Installation and BOM Ordering
+
+Add the extension alongside `quarkus-langchain4j`:
+
+[source,xml,subs=attributes+]
+----
+<dependencyManagement>
+    <dependencies>
+        <!-- Import quarkus-inference4j-bom BEFORE quarkus-langchain4j-bom so ORT stays at {onnxruntime-version}. -->
+        <dependency>
+            <groupId>io.quarkiverse.inference4j</groupId>
+            <artifactId>quarkus-inference4j-bom</artifactId>
+            <version>{project-version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkiverse.langchain4j</groupId>
+            <artifactId>quarkus-langchain4j-bom</artifactId>
+            <version>{quarkus-langchain4j-version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>io.quarkiverse.inference4j</groupId>
+        <artifactId>quarkus-inference4j-langchain4j</artifactId>
+    </dependency>
+</dependencies>
+----
+
+[IMPORTANT]
+.ONNX Runtime version guard
+====
+`inference4j` requires ONNX Runtime `{onnxruntime-version}` or newer. Some LangChain4j artifacts (such as `quarkus-langchain4j-easy-rag`) pull an older `onnxruntime` transitively. Always import `quarkus-inference4j-bom` **before** `quarkus-langchain4j-bom`. The deployment processor checks the resolved `onnxruntime` version at build time and fails fast if it is below `{onnxruntime-version}`.
+====
+
+== Provider Selection
+
+When multiple `quarkus-langchain4j` providers are on the classpath (for example, OpenAI for chat and inference4j for embeddings or reranking), select inference4j explicitly:
+
+[source,properties]
+----
+quarkus.langchain4j.embedding-model.provider=inference4j
+quarkus.langchain4j.scoring-model.provider=inference4j
+quarkus.langchain4j.chat-model.provider=inference4j
+----
+
+== Prompt-Injection Guardrail
+
+Enable the core detector and the LangChain4j guardrail adapter:
+
+[source,properties]
+----
+quarkus.inference4j.nlp.prompt-injection-detector.enabled=true
+quarkus.inference4j.langchain4j.prompt-injection-guardrail.enabled=true
+----
+
+Attach `Inference4jPromptInjectionGuardrail` directly to an AI Service:
+
+[source,java]
+----
+import dev.langchain4j.service.UserMessage;
+import dev.langchain4j.service.guardrail.InputGuardrails;
+import io.github.inference4j.langchain4j.Inference4jPromptInjectionGuardrail;
+import io.quarkiverse.langchain4j.RegisterAiService;
+
+@RegisterAiService
+public interface Assistant {
+
+    @InputGuardrails(Inference4jPromptInjectionGuardrail.class)
+    String chat(@UserMessage String message);
+}
+----
+
+The guardrail bean is registered as `@Singleton` so it works cleanly with ArC and `@InputGuardrails` without requiring a no-arg constructor.
+
+== Embedding Model
+
+[source,properties]
+----
+quarkus.inference4j.langchain4j.embedding-model.enabled=true
+quarkus.inference4j.langchain4j.embedding-model.model-id=inference4j/all-MiniLM-L6-v2
+# Optional @ModelName("local") CDI qualifier (omit for an unqualified default EmbeddingModel bean):
+quarkus.inference4j.langchain4j.embedding-model.model-name=local
+# Optional response metadata model name (defaults to the resolved model-id):
+quarkus.inference4j.langchain4j.embedding-model.response-model-name=inference4j/all-MiniLM-L6-v2
+----
+
+If `quarkus.inference4j.langchain4j.embedding-model.model-id` is unset, it falls back to `quarkus.inference4j.nlp.text-embedder.model-id`.
+
+`model-name` is a **build-time** property that adds `@io.quarkiverse.langchain4j.ModelName("<value>")` to the bean. `response-model-name` is a **runtime** property controlling the model name reported in response metadata.
+
+== Scoring Model (Reranking)
+
+[source,properties]
+----
+quarkus.inference4j.nlp.search-reranker.enabled=true
+quarkus.inference4j.langchain4j.scoring-model.enabled=true
+----
+
+This registers `Inference4jScoringModel` backed by the configured `SearchReranker` bean (`minilm` or `bge`).
+
+== PII Redaction
+
+[source,properties]
+----
+quarkus.inference4j.nlp.zero-shot-entity-recognizer.enabled=true
+quarkus.inference4j.langchain4j.pii-redactor.enabled=true
+# Optional: regex patterns matching full entity text that must remain unredacted
+quarkus.inference4j.langchain4j.pii-redactor.keep-patterns=LB-[0-9]{4}
+# Optional: per-label score overrides
+quarkus.inference4j.langchain4j.pii-redactor.label-min-scores.email=0.7
+----
+
+This registers `Inference4jPiiRedactor` (as a `DocumentTransformer`) and a companion `TextSegmentTransformer` delegating to `asTextSegmentTransformer()`.
+
+To back the redactor with a `NamedEntityRecognizer` bean instead of `ZeroShotEntityRecognizer`, set `quarkus.inference4j.langchain4j.pii-redactor.source=named-entity-recognizer` and enable `quarkus.inference4j.nlp.named-entity-recognizer.enabled=true`.
+
+== Document Parsers
+
+=== Audio Document Parser
+
+Registers `@Named("inference4j-audio") DocumentParser` backed by the configured `SpeechRecognizer` bean:
+
+[source,properties]
+----
+quarkus.inference4j.audio.speech-recognizer.enabled=true
+quarkus.inference4j.langchain4j.audio-document-parser.enabled=true
+quarkus.inference4j.langchain4j.audio-document-parser.merge-segments=500
+----
+
+=== OCR Document Parser
+
+Registers `@Named("inference4j-ocr") DocumentParser` backed by `OcrPipeline`:
+
+[source,properties]
+----
+quarkus.inference4j.langchain4j.ocr-document-parser.enabled=true
+quarkus.inference4j.langchain4j.ocr-document-parser.min-confidence=0.6
+----
+
+[NOTE]
+====
+OCR parsing uses `ImageIO` / AWT. For native builds, add `io.quarkus:quarkus-awt` and install `freetype`, `fontconfig`, `expat`, and `libstdc++` in your runtime image — see xref:native-image.adoc#vision-and-ocr-native-setup[Vision and OCR Native Setup].
+====
+
+== Local Chat Model
+
+Enabling `quarkus.inference4j.langchain4j.chat-model` registers `Inference4jChatModel` (`ChatModel`) and `Inference4jStreamingChatModel` (`StreamingChatModel`). It requires `quarkus-inference4j-genai` on the classpath and either `quarkus.inference4j.genai.text-generator.enabled=true` or a custom `TextGenerator` CDI bean. See xref:genai.adoc[Generative AI] for details.
+
+== Configuration Reference
+
+include::./includes/quarkus-inference4j-langchain4j.adoc[]

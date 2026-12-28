@@ -1,0 +1,145 @@
+= Quarkus Inference4j
+include::./includes/attributes.adoc[]
+:categories: ai,machine-learning
+:summary: Run local ONNX ML models (NLP, audio, and vision) in Quarkus via inference4j
+
+Run local ONNX ML models directly inside Quarkus applications using https://github.com/inference4j/inference4j[inference4j] — with lazy CDI beans, optional startup warmup, automatic native resource cleanup, observability integrations, and GraalVM/Mandrel Native Image support.
+
+[WARNING]
+.Incubating extension
+====
+`quarkus-inference4j` is currently staged at https://github.com/inference4j/quarkus-inference4j[inference4j/quarkus-inference4j] while awaiting the `inference4j` 0.16.0 release and acceptance into Quarkiverse. Until then, the artifacts are not yet published on Maven Central: pre-release `inference4j` snapshots are available via https://jitpack.io/#inference4j/inference4j[JitPack] for standalone use, while `quarkus-inference4j` resolves `io.github.inference4j:*:{inference4j-version}` and requires publishing `inference4j` to `~/.m2` and running `mvn install -DskipTests` in this repository.
+====
+
+== Requirements
+
+* **Quarkus** {quarkus-version} (3.40 LTS stream)
+* **Java** 17 or later
+* **ONNX Runtime** {onnxruntime-version} (pinned by `quarkus-inference4j-bom`)
+
+== Installation
+
+Import `quarkus-inference4j-bom` and add the core extension dependency:
+
+[source,xml,subs=attributes+]
+----
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>io.quarkiverse.inference4j</groupId>
+            <artifactId>quarkus-inference4j-bom</artifactId>
+            <version>{project-version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>io.quarkiverse.inference4j</groupId>
+        <artifactId>quarkus-inference4j</artifactId>
+    </dependency>
+</dependencies>
+----
+
+The BOM manages all `quarkus-inference4j` artifacts, matching `io.github.inference4j:*` artifacts, and pins `com.microsoft.onnxruntime:onnxruntime:{onnxruntime-version}`.
+
+For optional companion modules, see:
+
+* xref:langchain4j.adoc[LangChain4j Integration] (`quarkus-inference4j-langchain4j`)
+* xref:genai.adoc[Generative AI] (`quarkus-inference4j-genai`, JVM-only in v1)
+* xref:native-image.adoc[Native Image] (tier matrix, `quarkus-awt` setup, container packaging)
+
+== Quick Start
+
+Every model task is **opt-in** at build time so disabled tasks register no CDI beans and are eliminated from native images.
+
+Enable the task you need in `application.properties`:
+
+[source,properties]
+----
+quarkus.inference4j.nlp.text-classifier.enabled=true
+----
+
+Inject the task interface into your CDI bean or REST resource:
+
+[source,java]
+----
+import io.github.inference4j.nlp.TextClassifier;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.QueryParam;
+
+@Path("/sentiment")
+public class SentimentResource {
+
+    @Inject
+    TextClassifier classifier;
+
+    @GET
+    public Object classify(@QueryParam("text") String text) {
+        return classifier.classify(text);
+    }
+}
+----
+
+=== Lifecycle, Warmup, and Overrides
+
+* **Lazy by default:** Task beans are `@ApplicationScoped` proxies backed by interface types. Models download from Hugging Face and initialize their `OrtSession` on first method invocation.
+* **Startup warmup:** Set `quarkus.inference4j.warmup=true` (or `quarkus.inference4j.<domain>.<task>.warmup=true`) to initialize enabled beans during `StartupEvent`.
+* **Automatic shutdown:** Every model-owning task bean is registered with `AutoCloseableDestroyer`, so native ONNX sessions, pooled buffers, and cache leases are released on shutdown.
+* **User overrides:** Every synthetic bean is marked as a default bean (`@DefaultBean`). Providing your own `@Produces` method for the same interface replaces the extension's bean.
+
+== Supported Tasks
+
+=== NLP
+
+* `text-classifier` (`TextClassifier`)
+* `text-embedder` (`TextEmbedder`)
+* `search-reranker` (`SearchReranker` — `minilm` or `bge`)
+* `named-entity-recognizer` (`NamedEntityRecognizer`)
+* `prompt-injection-detector` (`PromptInjectionDetector`)
+* `zero-shot-entity-recognizer` (`ZeroShotEntityRecognizer` — `pii` or `small` preset)
+
+=== Audio
+
+* `speech-recognizer` (`SpeechRecognizer`)
+* `vad` (`VoiceActivityDetector`)
+* `speech-synthesizer` (`SpeechSynthesizer` and shared `Phonemizer` — `kitten` or `kokoro`)
+
+=== Vision
+
+Vision tasks use `java.awt.image.BufferedImage` and `ImageIO`. In native builds, they require `io.quarkus:quarkus-awt` and system font/image libraries — see xref:native-image.adoc[Native Image].
+
+* `image-classifier` (`ImageClassifier`)
+* `object-detector` (`ObjectDetector` — `detr`, `yolov8`, or `yolo26`)
+* `pose-detector` (`PoseDetector`)
+* `text-detector` (`TextDetector`)
+
+== Observability and Cache Management
+
+Optional integrations activate automatically when the corresponding Quarkus extension is present:
+
+* **SmallRye Health (`quarkus-smallrye-health`):** Registers a readiness check (`quarkus.inference4j.health.enabled=true` by default) that counts configured `InferenceTask`, `GenerativeTask`, `PromptInjectionDetector`, and `ZeroShotEntityRecognizer` beans from CDI metadata without triggering lazy model downloads, and caches `ModelCache.list()` results for `quarkus.inference4j.health.model-cache-ttl` (`10s` by default).
+* **Micrometer (`quarkus-micrometer`):** Registers a Micrometer-backed `RouterMetrics` bean when `quarkus.inference4j.metrics.enabled=true` (default), falling back to a no-op implementation when disabled or when Micrometer is absent.
+* **Model cache dashboard (`quarkus-vertx-http`):** Disabled and read-only by default. Enable with `quarkus.inference4j.dashboard.enabled=true` to serve the management dashboard and JSON API at `/q/inference4j` (configurable via `quarkus.inference4j.dashboard.path`). Set `quarkus.inference4j.dashboard.read-only=false` to allow updates, evictions, and pruning.
+* **Dev UI:** In `quarkus dev`, a card links to the model cache management UI.
+
+== Building Locally (Pre-Release)
+
+While `inference4j` 0.16.0 and Quarkiverse onboarding are in progress:
+
+[source,bash]
+----
+# Publish inference4j snapshot locally from a sibling checkout
+../inference4j/gradlew -p ../inference4j publishToMavenLocal -Pversion=0.15.1-SNAPSHOT
+
+# Build and install quarkus-inference4j (runs JVM tests and validates formatting without rewriting files)
+mvn install -Dno-format
+----
+
+== Configuration Reference
+
+include::./includes/quarkus-inference4j.adoc[]
