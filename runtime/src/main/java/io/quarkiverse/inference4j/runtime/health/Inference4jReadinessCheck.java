@@ -35,6 +35,7 @@ import org.eclipse.microprofile.health.Readiness;
 import org.jboss.logging.Logger;
 
 import io.github.inference4j.InferenceTask;
+import io.github.inference4j.generation.GenerativeTask;
 import io.github.inference4j.model.CachedModel;
 import io.github.inference4j.model.ModelCache;
 import io.github.inference4j.nlp.PromptInjectionDetector;
@@ -83,6 +84,7 @@ public class Inference4jReadinessCheck implements HealthCheck {
     private int countConfiguredTasks() {
         Set<Bean<?>> beans = Collections.newSetFromMap(new IdentityHashMap<>());
         beans.addAll(beanManager.getBeans(InferenceTask.class));
+        beans.addAll(beanManager.getBeans(GenerativeTask.class));
         beans.addAll(beanManager.getBeans(PromptInjectionDetector.class));
         beans.addAll(beanManager.getBeans(ZeroShotEntityRecognizer.class));
         return beans.size();

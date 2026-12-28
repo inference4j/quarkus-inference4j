@@ -36,6 +36,7 @@
 
     <properties>
         <quarkus.version>3.40.2.1</quarkus.version>
+        <quarkus-langchain4j.version>1.15.1</quarkus-langchain4j.version>
         <inference4j.version>0.15.1-SNAPSHOT</inference4j.version>
         <onnxruntime.version>1.32.0</onnxruntime.version>
         <assertj.version>3.27.3</assertj.version>
@@ -46,6 +47,8 @@
         <module>bom</module>
         <module>runtime</module>
         <module>deployment</module>
+        <module>genai</module>
+        <module>langchain4j</module>
         <module>integration-tests</module>
     </modules>
 
@@ -69,6 +72,26 @@
                 <artifactId>quarkus-inference4j-deployment</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-genai</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-genai-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-langchain4j</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-langchain4j-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <dependency>
                 <groupId>io.github.inference4j</groupId>
@@ -81,9 +104,27 @@
                 <version>${inference4j.version}</version>
             </dependency>
             <dependency>
+                <groupId>io.github.inference4j</groupId>
+                <artifactId>inference4j-genai</artifactId>
+                <version>${inference4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.inference4j</groupId>
+                <artifactId>inference4j-langchain4j</artifactId>
+                <version>${inference4j.version}</version>
+            </dependency>
+            <!-- Declared before quarkus-langchain4j-bom so Maven first-declaration keeps ORT 1.32.0. -->
+            <dependency>
                 <groupId>com.microsoft.onnxruntime</groupId>
                 <artifactId>onnxruntime</artifactId>
                 <version>${onnxruntime.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.langchain4j</groupId>
+                <artifactId>quarkus-langchain4j-bom</artifactId>
+                <version>${quarkus-langchain4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>org.assertj</groupId>

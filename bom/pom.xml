@@ -27,6 +27,26 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-genai</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-genai-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-langchain4j</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.inference4j</groupId>
+                <artifactId>quarkus-inference4j-langchain4j-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>io.github.inference4j</groupId>
                 <artifactId>inference4j-core</artifactId>
                 <version>${inference4j.version}</version>
@@ -34,6 +54,16 @@
             <dependency>
                 <groupId>io.github.inference4j</groupId>
                 <artifactId>inference4j-runtime</artifactId>
+                <version>${inference4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.inference4j</groupId>
+                <artifactId>inference4j-genai</artifactId>
+                <version>${inference4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.inference4j</groupId>
+                <artifactId>inference4j-langchain4j</artifactId>
                 <version>${inference4j.version}</version>
             </dependency>
             <dependency>

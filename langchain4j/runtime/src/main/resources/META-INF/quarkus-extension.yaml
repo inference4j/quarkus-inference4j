@@ -1,0 +1,15 @@
+name: Inference4j LangChain4j
+description: Local ONNX guardrails, PII redaction, embeddings, reranking, and document parsers for quarkus-langchain4j
+metadata:
+  keywords:
+    - ai
+    - langchain4j
+    - guardrails
+    - rag
+    - embeddings
+    - pii
+    - onnx
+    - inference4j
+  categories:
+    - miscellaneous
+  status: preview
