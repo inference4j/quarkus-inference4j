@@ -82,6 +82,79 @@ quarkus.inference4j.dashboard.read-only=true
 mvn verify -Dnative -Dquarkus.native.container-build=true -Dquarkus.container-image.build=true -Dno-format
 ```
 
+## Optional Modules
+
+### `quarkus-inference4j-langchain4j`
+
+Integrates local ONNX guardrails, PII redaction, embeddings, reranking, and document parsers with `quarkus-langchain4j`:
+
+```xml
+<dependency>
+    <groupId>io.quarkiverse.inference4j</groupId>
+    <artifactId>quarkus-inference4j-langchain4j</artifactId>
+</dependency>
+```
+
+Import `quarkus-inference4j-bom` **before** `quarkus-langchain4j-bom` so `onnxruntime` stays at `1.32.0` (the deployment processor fails the build if an older version is resolved, e.g., via `quarkus-langchain4j-easy-rag`).
+
+When pairing with another `quarkus-langchain4j` provider (for example, OpenAI for chat), select Inference4j explicitly with `quarkus.langchain4j.embedding-model.provider=inference4j` (or `scoring-model.provider=inference4j` / `chat-model.provider=inference4j`).
+
+```properties
+quarkus.inference4j.nlp.prompt-injection-detector.enabled=true
+quarkus.inference4j.langchain4j.prompt-injection-guardrail.enabled=true
+
+quarkus.inference4j.nlp.search-reranker.enabled=true
+quarkus.inference4j.langchain4j.scoring-model.enabled=true
+
+quarkus.inference4j.nlp.zero-shot-entity-recognizer.enabled=true
+quarkus.inference4j.langchain4j.pii-redactor.enabled=true
+quarkus.inference4j.langchain4j.pii-redactor.keep-patterns=LB-\\d{4}
+
+quarkus.inference4j.langchain4j.embedding-model.enabled=true
+quarkus.inference4j.langchain4j.embedding-model.model-id=inference4j/all-MiniLM-L6-v2
+# Optional @ModelName("local") CDI qualifier (omit for an unqualified default EmbeddingModel bean):
+quarkus.inference4j.langchain4j.embedding-model.model-name=local
+# Optional response metadata model name (defaults to model-id):
+quarkus.inference4j.langchain4j.embedding-model.response-model-name=inference4j/all-MiniLM-L6-v2
+
+quarkus.inference4j.audio.speech-recognizer.enabled=true
+quarkus.inference4j.langchain4j.audio-document-parser.enabled=true
+# OCR parsing uses ImageIO/AWT; add io.quarkus:quarkus-awt (plus freetype/fontconfig/expat/libstdc++) for native builds:
+quarkus.inference4j.langchain4j.ocr-document-parser.enabled=true
+```
+
+Use `Inference4jPromptInjectionGuardrail` directly on `@RegisterAiService`:
+
+```java
+@RegisterAiService
+public interface Assistant {
+    @InputGuardrails(Inference4jPromptInjectionGuardrail.class)
+    String chat(@UserMessage String message);
+}
+```
+
+### `quarkus-inference4j-genai` (JVM-only in v1)
+
+Runs local generative ONNX models (`TextGenerator`, `VisionLanguageModel`, `WhisperSpeechModel`) in JVM mode:
+
+```xml
+<dependency>
+    <groupId>io.quarkiverse.inference4j</groupId>
+    <artifactId>quarkus-inference4j-genai</artifactId>
+</dependency>
+```
+
+```properties
+quarkus.inference4j.genai.text-generator.enabled=true
+quarkus.inference4j.genai.text-generator.model=phi-3-mini
+quarkus.inference4j.genai.vision-language.enabled=true
+quarkus.inference4j.genai.vision-language.model=phi-3.5-vision
+quarkus.inference4j.genai.whisper.enabled=true
+quarkus.inference4j.genai.whisper.model-id=inference4j/whisper-small-genai
+```
+
+Native builds fail fast when any `quarkus.inference4j.genai.*` task is enabled. Enabling `whisper` alongside `quarkus.inference4j.audio.speech-recognizer` also fails fast to prevent an ambiguous `SpeechRecognizer`. Note that `whisper` uses the CDI `ModelSource` bean, whereas `text-generator` and `vision-language` presets currently use `HuggingFaceModelSource.defaultInstance()` (configured via `inference4j.cache.dir` / `INFERENCE4J_CACHE_DIR` and `inference4j.offline` / `INFERENCE4J_OFFLINE`). Enabling `quarkus.inference4j.langchain4j.chat-model` requires `quarkus.inference4j.genai.text-generator.enabled=true` (or a custom `TextGenerator` bean).
+
 ## Building
 
 Targets Quarkus 3.40 LTS and Java 17+.
